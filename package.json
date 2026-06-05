@@ -1,0 +1,32 @@
+{
+  "name": "ai-video-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "dev": "tsx src/server.ts",
+    "dev:frontend": "vite --host 0.0.0.0",
+    "build:frontend": "vite build",
+    "preview:frontend": "vite preview --host 0.0.0.0",
+    "test": "npm run build && npm run build:frontend && node --test dist/**/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "optionalDependencies": {
+    "@google-cloud/firestore": "^7.11.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}
