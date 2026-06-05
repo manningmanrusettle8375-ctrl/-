@@ -84,6 +84,8 @@ function unquoteEnvValue(value: string): string {
 
 export function loadConfig(): AppConfig {
   loadDotEnvFile();
+  const renderExternalUrl = process.env.RENDER_EXTERNAL_URL?.replace(/\/+$/, "");
+  const port = numberFromEnv("PORT", 8080);
   const openAiBaseUrl = (process.env.OPENAI_BASE_URL ?? "https://api.openai.com/v1").replace(/\/+$/, "");
   const explicitTtsBaseUrl = process.env.OPENAI_TTS_BASE_URL?.replace(/\/+$/, "");
   const fallbackTtsBaseUrl = /deepseek/iu.test(openAiBaseUrl) ? undefined : openAiBaseUrl;
@@ -91,7 +93,7 @@ export function loadConfig(): AppConfig {
   const openAiTtsApiKey = process.env.OPENAI_TTS_API_KEY || (!/deepseek/iu.test(openAiBaseUrl) ? process.env.OPENAI_API_KEY : undefined);
   const defaultSystemTtsEnabled = Boolean(openAiTtsApiKey && openAiTtsBaseUrl);
   return {
-    port: numberFromEnv("PORT", 8080),
+    port,
     nodeEnv: process.env.NODE_ENV ?? "development",
     dataDir: process.env.DATA_DIR ?? "data",
     storeDriver: storeDriverFromEnv(),
@@ -100,8 +102,8 @@ export function loadConfig(): AppConfig {
     retryAttempts: numberFromEnv("RETRY_ATTEMPTS", 3),
     retryBaseDelayMs: numberFromEnv("RETRY_BASE_DELAY_MS", 500),
     devInitialCredits: numberFromEnv("DEV_INITIAL_CREDITS", 600),
-    publicBaseUrl: process.env.PUBLIC_BASE_URL ?? `http://localhost:${numberFromEnv("PORT", 8080)}`,
-    corsOrigin: process.env.CORS_ORIGIN ?? (process.env.NODE_ENV === "production" ? "" : "*"),
+    publicBaseUrl: (process.env.PUBLIC_BASE_URL?.replace(/\/+$/, "") || renderExternalUrl || `http://localhost:${port}`),
+    corsOrigin: process.env.CORS_ORIGIN ?? (process.env.NODE_ENV === "production" ? (renderExternalUrl ?? "") : "*"),
     requireProductionReady: booleanFromEnv("REQUIRE_PRODUCTION_READY", false),
     openAiApiKey: process.env.OPENAI_API_KEY,
     openAiBaseUrl,

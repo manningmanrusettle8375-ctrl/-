@@ -1,0 +1,44 @@
+services:
+  - type: web
+    name: marvis-studio
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npm run build && npm run build:frontend
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: STORE_DRIVER
+        value: file
+      - key: DATA_DIR
+        value: /opt/render/project/src/data
+      - key: REQUIRE_PRODUCTION_READY
+        value: false
+      - key: OPENAI_BASE_URL
+        value: https://api.deepseek.com
+      - key: OPENAI_TEXT_MODEL
+        value: deepseek-chat
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_TTS_BASE_URL
+        sync: false
+      - key: OPENAI_TTS_API_KEY
+        sync: false
+      - key: OPENAI_TTS_MODEL
+        sync: false
+      - key: OPENAI_TTS_VOICE
+        sync: false
+      - key: SYSTEM_TTS_ENABLED
+        value: true
+      - key: AVATAR_RENDER_PROVIDER
+        sync: false
+      - key: AVATAR_RENDER_ENDPOINT
+        sync: false
+      - key: AVATAR_RENDER_API_KEY
+        sync: false
+      - key: AVATAR_RENDER_MODEL
+        sync: false
+    disk:
+      name: marvis-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
